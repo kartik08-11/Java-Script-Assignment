@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Pattern</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        h1{
+            color: white;
+            font-size: 42px;
+            margin-bottom: 45px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .container{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .box{
+            width: 280px;
+            height: 340px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .inner{
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.7s ease;
+            transform-style: preserve-3d;
+        }
+
+        .box:hover .inner{
+            transform: rotateY(180deg);
+        }
+
+        .front, .back{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .front{
+            background: linear-gradient(145deg, #ffffff, #dbeafe);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: #243b55;
+        }
+
+        .front h2{
+            font-size: 24px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .front p{
+            font-size: 14px;
+            color: #64748b;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .icon{
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .back{
+            background: linear-gradient(145deg, #6d5dfc, #a855f7);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .back pre{
+            font-family: 'Courier New', monospace;
+            font-size: 23px;
+            font-weight: bold;
+            line-height: 1.5;
+            white-space: pre;
+            text-align: center;
+        }
+
+        @media(max-width: 600px){
+            h1{
+                font-size: 30px;
+            }
+
+            .box{
+                width: 280px;
+                height: 320px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Number Pattern</h1>
+
+    <div class="container">
+
+        <div id="Pattern1" class="box">
+            <div class="inner">
+                <div class="front">
+                    <div class="icon">✳️</div>
+                    <h2>Star Pattern</h2>
+                    <p>Hover to Explore</p>
+                </div>
+                <div class="back">
+                    <pre></pre>
+                </div>
+            </div>
+        </div>
+
+        <div id="Pattern2" class="box">
+            <div class="inner">
+                <div class="front">
+                    <div class="icon">🔢</div>
+                    <h2>Mirrored Numbers</h2>
+                    <p>Hover to Explore</p>
+                </div>
+                <div class="back">
+                    <pre></pre>
+                </div>
+            </div>
+        </div>
+
+        <div id="Pattern3" class="box">
+            <div class="inner">
+                <div class="front">
+                    <div class="icon">🔷</div>
+                    <h2>Square Pattern</h2>
+                    <p>Hover to Explore</p>
+                </div>
+                <div class="back">
+                    <pre></pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Pattern 1 - Stars
+        let result1 = "";
+        let n = 5;
+
+        for(let i = n; i >= 1; i--){
+            for(let j = 1; j <= i; j++){
+                result1 += "*";
+            }
+            result1 += "\n";
+        }
+
+        for(let i = 2; i <= n; i++){
+            for(let j = 1; j <= i; j++){
+                result1 += "*";
+            }
+            result1 += "\n";
+        }
+
+        document.querySelector("#Pattern1 .back pre").innerText = result1;
+
+
+        // Pattern 2 - Mirrored Numbers
+        let result2 = "";
+
+        for(let i = n; i >= 1; i--){
+            for(let j = 1; j <= i; j++){
+                result2 += i;
+            }
+
+            let space = (n-i)*2;
+
+            for(let s = 1; s <= space; s++){
+                result2 += " ";
+            }
+
+            for(let j = 1; j <= i; j++){
+                result2 += i;
+            }
+
+            result2 += "\n";
+        }
+
+        document.querySelector("#Pattern2 .back pre").innerText = result2;
+
+        // Pattern 3 - Square Pattern
+        let result3 = "";
+        let size = 4;
+
+          for(let i = size; i >= -size; i--){
+           for(let j = size; j >= -size; j--){
+        let val = Math.max(Math.abs(i), Math.abs(j)) + 1;
+        result3 += val + " ";
+        }
+
+          result3 += "\n";
+         }
+
+        document.querySelector("#Pattern3 .back pre").innerText = result3;
+
+    </script>
+
+</body>
+</html>

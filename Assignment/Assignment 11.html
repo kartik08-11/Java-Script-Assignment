@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dynamic Nav Bar</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0e7ff, #f5f3ff);
+            padding: 40px;
+        }
+
+        .menuBar{
+            max-width: 1100px;
+            margin: auto;
+            gap: 15px;
+            background: linear-gradient(135deg, #111827, #273449);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 25px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+        }
+
+        .menuItem{
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            cursor: pointer;
+            padding: 13px 25px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .menuItem:hover{
+            color: #ffd166;
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .menuItem::after{
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 5px;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            border-radius: 10px;
+            background: #ffd166;
+            box-shadow: 0 0 10px #ffd166;
+            transition: width 0.3s ease;
+        }
+
+        .menuItem:hover::after,
+        .menuItem.active::after{
+            width: 45%;
+        }
+
+        .menuItem.active{
+            color: #ffd166;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        @media(max-width: 600px){
+            body{
+                padding: 20px;
+            }
+
+            .menuBar{
+                flex-wrap: wrap;
+                gap: 5px;
+                padding: 12px;
+            }
+
+            .menuItem{
+                font-size: 15px;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        let body = document.querySelector("body");
+
+        let nav = document.createElement("div");
+        nav.classList.add("menuBar");
+        body.append(nav);
+
+        let item = ["Home", "About", "Blog", "Contact"];
+
+        for(let val of item){
+
+            let box = document.createElement("div");
+            box.classList.add("menuItem");
+
+            box.innerText = val;
+
+            nav.append(box);
+
+            box.addEventListener("click",()=>{
+
+                document.querySelectorAll(".menuItem").forEach((ele)=>{
+                    ele.classList.remove("active");
+                });
+
+                box.classList.add("active");
+
+            });
+        }
+
+        // Home ko default active rakho
+        document.querySelector(".menuItem").classList.add("active");
+
+    </script>
+
+</body>
+</html>

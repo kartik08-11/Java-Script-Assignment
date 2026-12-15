@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 30px;
+            background: #f0f4ff;
+        }
+        h2{
+            text-align: center; 
+            color: #333;
+        }
+        table{
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 4px 12px #0002;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th{
+            background: #4f46e5;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+        }
+        td{
+            text-align: center;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        table tr:hover td {
+            background-color: #4f46e5;
+            color: white;
+            transition: 0.2s ease;
+            cursor: pointer;
+     }
+        table {
+            background-color: black;
+            color: white;
+            border-collapse: collapse;
+        }
+
+        table td {
+            color: white;
+            background-color: black;
+            border: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Details Table</h2>
+    <table id="tab"></table>
+
+    <script>
+        let student = [
+            [1, "Arjun", "BCA", "Indore", "9000000001"],
+            [2, "Mehak", "BBA", "Lucknow", "9000000002"],
+            [3, "Rohit", "BCA", "Mumbai", "9000000003"],
+            [4, "Ananya", "MCA", "Bhopal", "9000000004"],
+            [5, "Vikas", "BBA", "Surat", "9000000005"],
+            [6, "Kavya", "BCA", "Nagpur", "9000000006"],
+            [7, "Nikhil", "MCA", "Jaipur", "9000000007"],
+            [8, "Ishita", "BBA", "Patna", "9000000008"],
+            [9, "Varun", "BCA", "Kolkata", "9000000009"],
+            [10, "Pooja", "BBA", "Gwalior", "9000000010"],
+            [11, "Aditya", "MCA", "Jodhpur", "9000000011"],
+            [12, "Tanvi", "BCA", "Chandigarh", "9000000012"],
+            [13, "Mohit", "BBA", "Dehradun", "9000000013"],
+            [14, "Simran", "MCA", "Amritsar", "9000000014"],
+            [15, "Yash", "BCA", "Udaipur", "9000000015"]
+        ];
+
+        let header = [
+            "Student ID",
+            "Student Name",
+            "Student Class",
+            "Student City",
+            "Student Contact"
+        ];
+
+        let table = document.getElementById("tab");
+
+        let row = "<tr>";
+
+        for(let head of header){
+            row += `<th>${head}</th>`;
+        }
+
+        row += "</tr>";
+        table.innerHTML = row;
+
+        for(let i = 0; i < student.length; i++){
+            let row = "<tr>";
+
+            for(let j = 0; j < student[i].length; j++){
+                row += `<td>${student[i][j]}</td>`;
+            }
+
+            row += "</tr>";
+            table.innerHTML += row;
+        }
+    </script>
+</body>
+</html>
